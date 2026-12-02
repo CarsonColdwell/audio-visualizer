@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="status">
+            <span id="statusDot"></span>
+            <span id="statusText">MICROPHONE OFF</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro">
+            <p class="eyebrow">AN INTERACTIVE AUDIO EXPERIENCE</p>
+            <h2>See what you <span>hear.</span></h2>
+            <p class="description">
+                Sound becomes something you can see, explore, and manipulate.
+                Start your microphone and let your surroundings shape the experience.
+            </p>
+        </section>
+
+        <section class="visualizer-container">
+            <canvas id="visualizer"></canvas>
+
+            <div class="canvas-message" id="canvasMessage">
+                <div class="sound-icon">♫</div>
+                <p>Waiting for sound...</p>
+                <span>Activate your microphone to begin</span>
+            </div>
+        </section>
+
+        <section class="controls">
+
+            <div class="control-group">
+                <label for="visualMode">VISUALIZATION</label>
+                <select id="visualMode">
+                    <option value="orbit">Orbit</option>
+                    <option value="spectrum">Spectrum</option>
+                    <option value="particles">Particles</option>
+                </select>
+            </div>
+
+            <div class="control-group sensitivity">
+                <label for="sensitivity">
+                    SENSITIVITY
+                    <span id="sensitivityValue">1.0x</span>
+                </label>
+
+                <input
+                    type="range"
+                    id="sensitivity"
+                    min="0.5"
+                    max="2.5"
+                    step="0.1"
+                    value="1"
+                >
+            </div>
+
+            <div class="control-group color-control">
+                <label for="colorPicker">VISUAL COLOR</label>
+
+                <div class="color-picker-wrapper">
+                    <input
+                        type="color"
+                        id="colorPicker"
+                        value="#A879FF"
+                    >
+                    <span id="colorValue">#A879FF</span>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="startButton" class="start-button">
+                    START EXPERIENCE
+                </button>
+
+                <button id="stopButton" class="stop-button" disabled>
+                    STOP
+                </button>
+            </div>
+
+        </section>
+
+        <footer>
+            <span>MADE TO MAKE SOUND VISIBLE</span>
+            <span>EXPLORE YOUR SURROUNDINGS</span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
